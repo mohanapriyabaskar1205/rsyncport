@@ -1,5 +1,5 @@
 diff --git a/rsync.h b/rsync.h
-index b15aa1a..8d8e8f5 100644
+index adf9bf1..586736d 100644
 --- a/rsync.h
 +++ b/rsync.h
 @@ -1,3 +1,8 @@
@@ -26,7 +26,7 @@ index b15aa1a..8d8e8f5 100644
  
  /* These flags are used in the live flist data. */
  
-@@ -191,6 +200,8 @@
+@@ -192,6 +201,8 @@
  #define IOERR_GENERAL	(1<<0) /* For backward compatibility, this must == 1 */
  #define IOERR_VANISHED	(1<<1)
  #define IOERR_DEL_LIMIT (1<<2)
@@ -35,7 +35,7 @@ index b15aa1a..8d8e8f5 100644
  
  /* Mask of all currently defined IOERR_* bits.  Used to sanitize values
   * received from a peer via MSG_IO_ERROR so a malicious peer cannot set
-@@ -345,6 +356,8 @@ enum delret {
+@@ -347,6 +358,8 @@ enum delret {
  #include "errcode.h"
  
  #include "config.h"
@@ -44,7 +44,7 @@ index b15aa1a..8d8e8f5 100644
  
  /* The default RSYNC_RSH is always set in config.h. */
  
-@@ -385,7 +398,7 @@ enum delret {
+@@ -387,7 +400,7 @@ enum delret {
  # include <unistd.h>
  #endif
  
@@ -53,8 +53,8 @@ index b15aa1a..8d8e8f5 100644
  #include <sys/param.h>
  #endif
  
-@@ -410,6 +423,22 @@ enum delret {
- #endif
+@@ -427,6 +440,22 @@ enum delret {
+ #undef O_DIRECTORY
  #endif
  
 +#ifdef __MVS__
@@ -76,7 +76,7 @@ index b15aa1a..8d8e8f5 100644
  #ifdef HAVE_SYS_IOCTL_H
  #include <sys/ioctl.h>
  #endif
-@@ -484,6 +513,13 @@ enum delret {
+@@ -501,6 +530,13 @@ enum delret {
  #endif
  #endif
  
@@ -90,7 +90,7 @@ index b15aa1a..8d8e8f5 100644
  /* these are needed for the uid/gid mapping code */
  #include <pwd.h>
  #include <grp.h>
-@@ -499,6 +535,8 @@ enum delret {
+@@ -516,6 +552,8 @@ enum delret {
  #include <sys/file.h>
  #endif
  
@@ -99,7 +99,7 @@ index b15aa1a..8d8e8f5 100644
  #ifdef HAVE_DIRENT_H
  # include <dirent.h>
  #else
-@@ -519,10 +557,23 @@ enum delret {
+@@ -536,10 +574,23 @@ enum delret {
  # if !defined makedev && (defined mkdev || defined _WIN32 || defined __WIN32__)
  #  define makedev mkdev
  # endif
@@ -124,7 +124,7 @@ index b15aa1a..8d8e8f5 100644
  #ifdef MAKEDEV_TAKES_3_ARGS
  #define MAKEDEV(devmajor,devminor) makedev(0,devmajor,devminor)
  #else
-@@ -863,6 +914,11 @@ extern int uid_ndx;
+@@ -880,6 +931,11 @@ extern int uid_ndx;
  extern int gid_ndx;
  extern int acls_ndx;
  extern int xattrs_ndx;
@@ -136,7 +136,7 @@ index b15aa1a..8d8e8f5 100644
  extern int file_sum_extra_cnt;
  
  #ifdef USE_FLEXIBLE_ARRAY
-@@ -919,6 +975,12 @@ extern int file_sum_extra_cnt;
+@@ -936,6 +992,12 @@ extern int file_sum_extra_cnt;
  #define F_ACL(f) REQ_EXTRA(f, acls_ndx)->num
  #define F_XATTR(f) REQ_EXTRA(f, xattrs_ndx)->num
  #define F_NDX(f) REQ_EXTRA(f, unsort_ndx)->num
@@ -149,7 +149,7 @@ index b15aa1a..8d8e8f5 100644
  #define F_ATIME(f) REQ_EXTRA64(f, atimes_ndx)->num
  #define F_CRTIME(f) REQ_EXTRA64(f, crtimes_ndx)->num
  
-@@ -1200,6 +1262,10 @@ typedef struct {
+@@ -1218,6 +1280,10 @@ typedef struct {
  #ifdef SUPPORT_XATTRS
      item_list *xattr;
  #endif
@@ -160,7 +160,7 @@ index b15aa1a..8d8e8f5 100644
  } stat_x;
  
  #define ACL_READY(sx) ((sx).acc_acl != NULL)
-@@ -1373,6 +1439,50 @@ extern int errno;
+@@ -1391,6 +1457,50 @@ extern int errno;
  #define S_ISREG(mode) (((mode) & (_S_IFMT)) == (_S_IFREG))
  #endif
  
